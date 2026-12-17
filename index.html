@@ -46,6 +46,7 @@ h2{color:var(--green);margin:0 0 12px}
 .cover-link svg{width:30px;height:30px}
 .cover-link.wa{background:#25d366}
 .cover-link.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.side-links{position:absolute;left:18px;top:18px;bottom:18px;right:auto;width:calc(50% - 18px);justify-content:center;gap:24px;z-index:5}
 @media (max-width:700px){.book{height:460px}.three{height:300px}.face{padding:14px}}
 </style>
 </head>
@@ -130,6 +131,12 @@ for (let s = 0; s < PAGES.length / 2; s++) {
   sheets.push(el);
 }
 
+// أزرار التواصل تنتقل للصفحة المقابلة للغلاف (اليسار)، وتظهر وقت الغلاف فقط
+const sideLinks = document.querySelector('.cover-links');
+sideLinks.classList.add('side-links');
+sideLinks.id = 'sideLinks';
+document.querySelector('.board').appendChild(sideLinks);
+
 // n = عدد الأوراق المقلوبة؛ الورقة اليمنى = صفحة 2n، واليسرى = 2n-1
 let n = 0;
 function render() {
@@ -138,6 +145,7 @@ function render() {
     el.classList.toggle('flipped', flipped);
     el.style.zIndex = flipped ? i : sheets.length - i;
   });
+  sideLinks.style.display = n === 0 ? 'flex' : 'none';
 }
 function next() { if (n < sheets.length) { n++; render(); } }
 function prev() { if (n > 0) { n--; render(); } }
