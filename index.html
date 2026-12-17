@@ -146,6 +146,7 @@ function render() {
     el.classList.toggle('flipped', flipped);
     el.style.zIndex = flipped ? i : sheets.length - i;
   });
+  sideLinks.style.display = n === 0 ? 'flex' : 'none';   // تظهر جنب الغلاف فقط
 }
 function next() { if (n < sheets.length) { n++; render(); } }
 function prev() { if (n > 0) { n--; render(); } }
