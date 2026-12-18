@@ -48,6 +48,11 @@ h2{color:var(--green);margin:0 0 12px}
 .cover-link.ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
 .side-links{position:absolute;left:0;right:0;top:auto;bottom:28px;flex-direction:row;justify-content:center;gap:18px;z-index:20}
 .side-links .cover-link{pointer-events:auto}
+.en{display:none}
+html.lang-en .en{display:inline}
+html.lang-en .ar{display:none}
+.lang-btn{background:transparent;color:var(--gold-l);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang-btn:hover{background:var(--gold);color:var(--green-d)}
 @media (max-width:700px){.book{height:460px}.three{height:300px}.face{padding:14px}}
 </style>
 </head>
@@ -55,13 +60,14 @@ h2{color:var(--green);margin:0 0 12px}
 <header>
   <a class="brand" href="#" data-g="0">ركاز · REKAZ</a>
   <nav>
-    <a href="#" data-g="0">الغلاف</a>
-    <a href="#" data-g="2">هوت شوكلت</a>
-    <a href="#" data-g="3">المنيو</a>
-    <a href="#" data-g="7">عن ركاز</a>
-    <a href="#" data-g="8">تواصل معنا</a>
-    <a href="#" data-g="5">مفرزنات</a>
+    <a href="#" data-g="0"><span class="ar">الغلاف</span><span class="en">Cover</span></a>
+    <a href="#" data-g="2"><span class="ar">هوت شوكلت</span><span class="en">Hot Chocolate</span></a>
+    <a href="#" data-g="3"><span class="ar">المنيو</span><span class="en">Menu</span></a>
+    <a href="#" data-g="7"><span class="ar">عن ركاز</span><span class="en">About</span></a>
+    <a href="#" data-g="8"><span class="ar">تواصل معنا</span><span class="en">Contact</span></a>
+    <a href="#" data-g="5"><span class="ar">مفرزنات</span><span class="en">Mafrazat</span></a>
   </nav>
+  <button class="lang-btn" id="lang" type="button">English</button>
 </header>
 
 <main>
@@ -70,17 +76,19 @@ h2{color:var(--green);margin:0 0 12px}
       <div class="book" id="book"><div class="spine"></div></div>
     </div>
     <div class="ctrl">
-      <button class="btn" id="prev">السابق</button>
-      <button class="btn" id="next">التالي</button>
+      <button class="btn" id="prev"><span class="ar">السابق</span><span class="en">Previous</span></button>
+      <button class="btn" id="next"><span class="ar">التالي</span><span class="en">Next</span></button>
     </div>
-    <p class="hint" style="text-align:center;margin-top:10px">اضغط على الصفحة أو استخدم الأزرار للتقليب · اسحب الكوب لتدويره</p>
+    <p class="hint" style="text-align:center;margin-top:10px"><span class="ar">اضغط على الصفحة أو استخدم الأزرار للتقليب · اسحب الكوب لتدويره</span><span class="en">Tap a page or use the buttons to turn it · Drag the cup to rotate</span></p>
   </div>
-  <div class="footer">© ركاز · REKAZ · سعادة يومك تبدأ من ركاز</div>
+  <div class="footer"><span class="ar">© ركاز · REKAZ · سعادة يومك تبدأ من ركاز</span><span class="en">© REKAZ · Your happy day starts at REKAZ</span></div>
 </main>
 
 <script>
 // عدّل هنا فقط: أضف المنتجات والتواصل لاحقاً
-const CONTACT = { whatsapp: '', instagram: 'rekaz111', address: 'دبي، المزهر 3', hours: '' };
+const CONTACT = { whatsapp: '', instagram: 'rekaz111', address: 'دبي، المزهر 3', addressEn: 'Dubai, Al Mizhar 3', hours: '' };
+// نص عربي وإنجليزي معاً؛ الزر يخفي أحدهما عبر CSS
+const L = (ar, en) => `<span class="ar">${ar}</span><span class="en">${en}</span>`;
 // أزرار الغلاف: واتساب وانستغرام (الرقم واليوزر يتعبّون هنا)
 const WA_HREF = CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('السلام عليكم، أبغى أستفسر')}` : '#';
 const IG_HREF = CONTACT.instagram ? `https://instagram.com/${CONTACT.instagram}` : '#';
@@ -110,15 +118,15 @@ function catPage(c) {
 const PAGES = [
   COVER_HTML,
   '<div class="social-page"></div>',
-  `<h2>هوت شوكلت</h2><div id="cup3d" class="three"></div><p class="hint">هوت شوكلت بالشعير</p>`,
-  `<h2>شاي كرك</h2><div id="karak3d" class="three"></div><p class="hint">شاي مع حليب</p>`,
-  `<h2>كوكيز</h2><p class="empty">قريباً</p>`,
-  `<h2>مفرزنات</h2><p class="empty">قريباً</p>`,
-  `<h2>عن ركاز</h2><div class="info"><p>ركاز شاي وحلويات تبدأ منها سعادة يومك، من أول رشفة إلى آخر لقمة.</p><p>نخدمكم في دبي، المزهر 3.</p></div>`,
-  `<h2>تواصل معنا</h2><div class="info">
-     <p><b>واتساب:</b> ${CONTACT.whatsapp || 'قريباً'}</p>
-     <p><b>العنوان:</b> ${CONTACT.address || 'قريباً'}</p>
-     <p><b>ساعات العمل:</b> ${CONTACT.hours || 'قريباً'}</p></div>`,
+  `<h2>${L('هوت شوكلت', 'Hot Chocolate')}</h2><div id="cup3d" class="three"></div><p class="hint">${L('هوت شوكلت بالشعير', 'Hot chocolate with barley')}</p>`,
+  `<h2>${L('شاي كرك', 'Karak Tea')}</h2><div id="karak3d" class="three"></div><p class="hint">${L('شاي مع حليب', 'Tea with milk')}</p>`,
+  `<h2>${L('كوكيز', 'Cookies')}</h2><p class="empty">${L('قريباً', 'Coming soon')}</p>`,
+  `<h2>${L('مفرزنات', 'Mafrazat')}</h2><p class="empty">${L('قريباً', 'Coming soon')}</p>`,
+  `<h2>${L('عن ركاز', 'About REKAZ')}</h2><div class="info"><p>${L('ركاز شاي وحلويات تبدأ منها سعادة يومك، من أول رشفة إلى آخر لقمة.', 'REKAZ is tea and sweets that start your happy day, from the first sip to the last bite.')}</p><p>${L('نخدمكم في دبي، المزهر 3.', 'Serving you in Dubai, Al Mizhar 3.')}</p></div>`,
+  `<h2>${L('تواصل معنا', 'Contact us')}</h2><div class="info">
+     <p><b>${L('واتساب', 'WhatsApp')}:</b> ${CONTACT.whatsapp || L('قريباً', 'Coming soon')}</p>
+     <p><b>${L('العنوان', 'Address')}:</b> ${CONTACT.address ? L(CONTACT.address, CONTACT.addressEn) : L('قريباً', 'Coming soon')}</p>
+     <p><b>${L('ساعات العمل', 'Opening hours')}:</b> ${CONTACT.hours || L('قريباً', 'Coming soon')}</p></div>`,
   '<div style="height:100%;background:#1f3d12"></div>',
   '',
   '',
@@ -218,6 +226,13 @@ document.querySelectorAll('[data-g]').forEach(a => a.addEventListener('click', e
   e.preventDefault();
   goto(+a.dataset.g);
 }));
+// زر اللغة: يبدّل النصوص بالكلاس lang-en على الـ html (التخطيط يبقى كما هو)
+const langBtn = document.getElementById('lang');
+langBtn.onclick = () => {
+  const en = document.documentElement.classList.toggle('lang-en');
+  document.documentElement.lang = en ? 'en' : 'ar';
+  langBtn.textContent = en ? 'عربي' : 'English';
+};
 render();
 </script>
 
